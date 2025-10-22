@@ -2,9 +2,10 @@
 
 #include <cmath>
 #include <concepts>
+#include <fstream>
 #include <iostream>
 
-#include "rtweekend.h"
+#include "math.h"
 
 template <std::floating_point T, int N> class vec {
 public:

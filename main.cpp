@@ -2,14 +2,14 @@
 #include "color.h"
 #include "hittable.h"
 #include "hittable_list.h"
-#include "rtweekend.h"
+#include "math.h"
 #include "sphere.h"
 #include "vec.h"
 
 template <std::floating_point T> color ray_color(const ray &r, const hittable<T> &world) {
   hit_record<T> rec;
-  // if (world.hit(r, 0.0, infinity<T>, rec))
-  //   return 0.5 * (rec.normal + color(1.0));
+  if (world.hit(r, 0.0, infinity<T>, rec))
+    return 0.5 * (rec.normal + color(1.0));
   auto a = 0.5 * (r.direction().y() + 1.0);
   return mix(color(1.0), color(0.5, 0.7, 1.0), a);
 }
@@ -29,7 +29,7 @@ int main() {
   world.add(std::make_shared<sphere<double>>(point3(0.0, -100.5, -1), 100.0));
 
   // Camera
-  camera cam(double(image_width) / image_height, deg2rad(90.0));
+  camera cam(double(image_width) / image_height, radians(90.0));
 
   // Render
   for (int y = 0; y < image_height; y++) {

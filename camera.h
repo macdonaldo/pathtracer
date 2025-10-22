@@ -1,13 +1,14 @@
 #pragma once
 
-#include "ray.h"
-
 #include <concepts>
+
+#include "math.h"
+#include "ray.h"
 
 template <std::floating_point T> class camera {
 public:
   camera(T aspect_ratio, T vfov)
-      : focal_length(1.0), t(focal_length * std::tan(vfov * 0.5)), b(-t), r(t * aspect_ratio), l(-r) {}
+      : focal_length(1.0), t(-focal_length * std::tan(vfov * 0.5)), b(-t), r(t * aspect_ratio), l(-r) {}
 
   ray getRay(T p, T q) {
     point3 P(mix(l, r, p), mix(b, t, q), -focal_length);

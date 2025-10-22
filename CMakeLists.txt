@@ -9,9 +9,10 @@ add_executable(path_tracer
     color.h
     hittable_list.h
     hittable.h
+    interval.h
     main.cpp
+    math.h
     ray.h
-    rtweekend.h
     sphere.h
     vec.h
 )

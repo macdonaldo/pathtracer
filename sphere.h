@@ -6,7 +6,7 @@ template <std::floating_point T> class sphere : public hittable<T> {
 public:
   sphere(const point3 &center, T radius) : center(center), radius(std::fmax(0, radius)) {}
 
-  bool hit(const ray &r, T ray_tmin, T ray_tmax, hit_record<T> &rec) const override {
+  bool hit(const ray &r, interval<T> ray_t, hit_record<T> &rec) const override {
     auto oc = center - r.origin();
     auto a = dot(r.direction(), r.direction());
     auto h = dot(r.direction(), oc);
@@ -19,9 +19,9 @@ public:
 
     // Find the nearest root that lies within the acceptable range
     auto root = (h - sqrtd) / a;
-    if (root <= ray_tmin || ray_tmax <= root) {
+    if (!ray_t.surrounds(root)) {
       root = (h + sqrtd) / a;
-      if (root <= ray_tmin || ray_tmax <= root)
+      if (!ray_t.surrounds(root))
         return false;
     }
 

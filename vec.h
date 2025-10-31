@@ -47,7 +47,7 @@ public:
   }
   T operator[](int i) const { return values[i]; }
   T &operator[](int i) { return values[i]; }
-  vec &operator+=(const vec &v) const {
+  vec &operator+=(const vec &v) {
     for (int i = 0; i < N; i++)
       values[i] += v[i];
     return *this;
@@ -128,4 +128,9 @@ template <std::floating_point T, int N> vec<T, N> mix(const vec<T, N> &u, const 
   for (int i = 0; i < N; i++)
     w[i] = mix(u[i], v[i], a);
   return w;
+}
+
+/// Returns a vector to a random point in the [-.5, -.5] - [+.5, +.5] unit square
+template <std::floating_point T> inline vec<T, 3> sample_square() {
+  return vec<T, 3>(random<T>() - 0.5, random<T>() - 0.5, 0.0);
 }

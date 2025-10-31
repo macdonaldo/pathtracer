@@ -6,7 +6,7 @@ template <std::floating_point T> class interval {
 public:
   T min, max;
 
-  interval() : min(+infinity), max(-infinity) {} // Default interval is empty
+  interval() : min(+infinity<T>), max(-infinity<T>) {} // Default interval is empty
 
   interval(T min, T max) : min(min), max(max) {}
 
@@ -16,8 +16,16 @@ public:
 
   bool surrounds(T x) const { return min < x && x < max; }
 
+  T clamp(T x) const {
+    if (x < min)
+      return min;
+    if (x > max)
+      return max;
+    return x;
+  }
+
   static const interval empty, universe;
 };
 
-const interval interval::empty = interval(+infinity, -infinity);
-const interval interval::universe = interval(-infinity, +infinity);
+template <std::floating_point T> const interval<T> interval<T>::empty = interval(+infinity<T>, -infinity<T>);
+template <std::floating_point T> const interval<T> interval<T>::universe = interval(-infinity<T>, +infinity<T>);

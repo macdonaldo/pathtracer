@@ -1,5 +1,6 @@
 #pragma once
 
+#include "interval.h"
 #include "ray.h"
 #include "vec.h"
 
@@ -27,5 +28,5 @@ template <std::floating_point T> class hittable {
 public:
   virtual ~hittable() = default;
 
-  virtual bool hit(const ray &r, T ray_tmin, T ray_tmax, hit_record<T> &rec) const = 0;
+  virtual bool hit(const ray &r, interval<T> ray_t, hit_record<T> &rec) const = 0;
 };
